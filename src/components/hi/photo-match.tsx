@@ -51,6 +51,7 @@ export function PhotoMatch({ photo, labels }: { photo: StaticImageData; labels: 
   const reducedMotion = useReducedMotion() ?? false;
   const inputRef = useRef<HTMLInputElement>(null);
   const heartRef = useRef<HTMLSpanElement>(null);
+  const reported = useRef(false);
   const [url, setUrl] = useState<string | null>(null);
   const [matched, setMatched] = useState(false);
 
@@ -67,6 +68,16 @@ export function PhotoMatch({ photo, labels }: { photo: StaticImageData; labels: 
     if (!file || !file.type.startsWith("image/")) return;
     setMatched(false);
     setUrl(URL.createObjectURL(file));
+    // Tell Discord once per visit that a photo was picked (just the fact, never the photo)
+    if (!reported.current) {
+      reported.current = true;
+      void fetch("/api/hi/photo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+        keepalive: true,
+      }).catch(() => {});
+    }
   };
 
   const developed = () => {
