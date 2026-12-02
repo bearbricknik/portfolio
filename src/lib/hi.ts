@@ -63,9 +63,9 @@ export function parseHiName(slug: string | undefined | null): string | null {
 
 /** Ways to reach the visitor, picked on the boarding pass; labels as they arrive in Discord */
 export const HI_CHANNELS = {
-  whatsapp: "WhatsApp",
   instagram: "Instagram",
   email: "E-Mail",
+  whatsapp: "WhatsApp",
 } as const;
 
 export type HiChannel = keyof typeof HI_CHANNELS;

@@ -50,9 +50,9 @@ const TRIP_CODES: Record<HiTrip, string> = { tokyo: "HND", amalfi: "NAP" };
 const SURPRISE_CODE = "???";
 
 const INPUT_TYPES: Record<HiChannel, { type: string; inputMode: "tel" | "text" | "email"; autoComplete: string }> = {
-  whatsapp: { type: "tel", inputMode: "tel", autoComplete: "tel" },
   instagram: { type: "text", inputMode: "text", autoComplete: "off" },
   email: { type: "email", inputMode: "email", autoComplete: "email" },
+  whatsapp: { type: "tel", inputMode: "tel", autoComplete: "tel" },
 };
 const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -305,7 +305,7 @@ export function BoardingPass({ labels, after }: { labels: BoardingPassLabels; af
   const { name, trip } = useHiState();
   const reducedMotion = useReducedMotion() ?? false;
   const id = useId();
-  const [channel, setChannel] = useState<HiChannel>("whatsapp");
+  const [channel, setChannel] = useState<HiChannel>("instagram");
   const [contact, setContact] = useState("");
   const [typedName, setTypedName] = useState("");
   const [touched, setTouched] = useState(false);
